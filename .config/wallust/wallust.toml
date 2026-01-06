@@ -1,0 +1,7 @@
+backend = "full"
+palette = "dark"
+
+[templates]
+hyprland = { template = "hyprland.conf", target = "~/.config/theme/colors.conf" }
+waybar   = { template = "waybar.css",     target = "~/.config/waybar/colors.css" }
+kitty    = { template = "kitty.conf",      target = "~/.config/kitty/colors.conf" }

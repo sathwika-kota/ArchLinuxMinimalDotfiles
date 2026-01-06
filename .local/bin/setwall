@@ -1,0 +1,6 @@
+#!/usr/bin/env bash
+
+wallust run "$1"
+hyprctl reload
+pkill -SIGUSR2 waybar
+killall -SIGUSR1 kitty

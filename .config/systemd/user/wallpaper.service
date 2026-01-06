@@ -1,0 +1,6 @@
+[Unit]
+Description=Set random wallpaper and recolor system
+
+[Service]
+Type=oneshot
+ExecStart=%h/.local/bin/wallpaper-random

@@ -1,0 +1,13 @@
+[Unit]
+Description=Refresh Waybar modules after resume
+After=suspend.target
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/pkill -RTMIN+3 waybar
+ExecStart=/usr/bin/pkill -RTMIN+4 waybar
+ExecStart=/usr/bin/pkill -RTMIN+5 waybar
+ExecStart=/usr/bin/pkill -RTMIN+6 waybar
+
+[Install]
+WantedBy=suspend.target

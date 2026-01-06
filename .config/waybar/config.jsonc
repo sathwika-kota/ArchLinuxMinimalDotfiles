@@ -1,0 +1,121 @@
+{
+  // ───────── GLOBAL BAR SETTINGS ─────────
+  "layer": "top",
+  "position": "top",
+  "height": 30,
+  "exclusive": true,
+
+  "margin-top": 6,
+  "margin-left": 8,
+  "margin-right": 8,
+
+  // ───────── MODULE LAYOUT ─────────
+  "modules-left": [
+    "hyprland/workspaces"
+  ],
+
+  "modules-center": [
+    "custom/media",
+    "clock"
+  ],
+
+  "modules-right": [
+    "tray",
+    "custom/updates",
+    "custom/vpn",
+    "custom/cpu-temp",
+    "cpu",
+    "memory",
+    "custom/uptime",
+    "battery",
+    "network"
+  ],
+
+  // ───────── WORKSPACES ─────────
+  "hyprland/workspaces": {
+    "disable-scroll": false,
+    "on-scroll-up": "hyprctl dispatch workspace e+1",
+    "on-scroll-down": "hyprctl dispatch workspace e-1",
+    "format": "{icon}"
+  },
+
+  // ───────── CLOCK ─────────
+  "clock": {
+    "format": "  {:%H:%M}",
+    "tooltip-format": "{:%A, %d %B %Y}"
+  },
+
+  // ───────── CPU / MEMORY (BUILT-IN) ─────────
+  "cpu": {
+    "format": "  {usage}%"
+  },
+
+  "memory": {
+    "format": "  {used:0.1f}G"
+  },
+
+  // ───────── BATTERY ─────────
+  "battery": {
+    "states": {
+      "warning": 30,
+      "critical": 15
+    },
+    "format": "{icon}  {capacity}%",
+    "format-icons": ["","","","",""],
+    "exec-if": "test -e /sys/class/power_supply/BAT0"
+  },
+
+  // ───────── NETWORK ─────────
+  "network": {
+    "format-wifi": "  {signalStrength}%",
+    "format-ethernet": "󰈀  Wired",
+    "format-disconnected": "󰖪  Offline",
+    "on-click": "kitty -e nmtui"
+  },
+
+  // ───────── SYSTEM TRAY ─────────
+  "tray": {
+    "spacing": 8
+  },
+
+  // ───────── CUSTOM: UPTIME ─────────
+  "custom/uptime": {
+    "exec": "~/.config/waybar/scripts/uptime.sh",
+    "signal": 4,
+    "on-click": "pkill -RTMIN+4 waybar"
+  },
+
+  // ───────── CUSTOM: CPU TEMPERATURE ─────────
+  "custom/cpu-temp": {
+    "exec": "~/.config/waybar/scripts/cpu-temp.sh",
+    "signal": 3,
+    "on-click": "kitty -e btop",
+    "on-click-right": "pkill -RTMIN+3 waybar"
+  },
+
+  // ───────── CUSTOM: ARCH UPDATES ─────────
+  "custom/updates": {
+    "exec": "~/.config/waybar/scripts/updates.sh",
+    "signal": 5,
+    "on-click": "kitty -e sudo pacman -Syu",
+    "on-click-middle": "kitty -e checkupdates",
+    "on-click-right": "pkill -RTMIN+5 waybar"
+  },
+
+  // ───────── CUSTOM: VPN STATUS ─────────
+  "custom/vpn": {
+    "exec": "~/.config/waybar/scripts/vpn.sh",
+    "signal": 6,
+    "on-click": "nm-connection-editor",
+    "on-click-right": "pkill -RTMIN+6 waybar"
+  },
+
+  // ───────── CUSTOM: MEDIA PLAYER ─────────
+  "custom/media": {
+    "exec": "~/.config/waybar/scripts/media.sh",
+    "signal": 7,
+    "on-click": "playerctl play-pause",
+    "on-click-right": "playerctl next",
+    "on-click-middle": "playerctl previous"
+  }
+}

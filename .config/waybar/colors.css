@@ -1,0 +1,9 @@
+@define-color bg #170E0E;
+@define-color fg #FFEAFF;
+
+@define-color accent #0D0073;
+@define-color success #94191B;
+@define-color warning #723E62;
+@define-color danger  #A671CB;
+
+@define-color muted #AD97AC;

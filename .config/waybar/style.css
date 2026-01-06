@@ -1,0 +1,176 @@
+@import "colors.css";
+
+/* ─────────────────────────────────────────
+   IMPORT SHARED COLORS (wallust / manual)
+   ───────────────────────────────────────── */
+@import "colors.css";
+
+/* ─────────────────────────────────────────
+   GLOBAL
+   ───────────────────────────────────────── */
+* {
+  font-family: "JetBrainsMono Nerd Font", "Symbols Nerd Font", sans-serif;
+  font-size: 13px;
+  transition: all 0.25s ease;
+}
+
+/* ─────────────────────────────────────────
+   WAYBAR WINDOW
+   ───────────────────────────────────────── */
+window#waybar {
+  background: rgba(30, 30, 46, 0.85);
+  color: @fg;
+  border-radius: 10px;
+}
+
+/* ─────────────────────────────────────────
+   MODULE SPACING
+   ───────────────────────────────────────── */
+#tray,
+#workspaces,
+#clock,
+#cpu,
+#memory,
+#battery,
+#network,
+#tray,
+#custom-uptime,
+#custom-cpu-temp,
+#custom-updates,
+#custom-vpn,
+#custom-media {
+  padding: 0 10px;
+}
+
+/* Right side breathing room */
+.modules-right {
+  margin-right: 16px;
+}
+
+/* Subtle hover feedback */
+#clock:hover,
+#cpu:hover,
+#memory:hover,
+#battery:hover,
+#network:hover,
+#custom-uptime:hover,
+#custom-cpu-temp:hover,
+#custom-updates:hover,
+#custom-vpn:hover,
+#custom-media:hover {
+  background: rgba(255, 255, 255, 0.08);
+  border-radius: 8px;
+}
+
+/* ─────────────────────────────────────────
+   WORKSPACES (DOT STYLE)
+   ───────────────────────────────────────── */
+#workspaces {
+  margin: 0 8px;
+}
+
+#workspaces button {
+  padding: 0 6px;
+  margin: 0 4px;
+  border-radius: 999px;
+  background: transparent;
+}
+
+/* Empty workspace */
+#workspaces button.empty {
+  opacity: 0.25;
+}
+
+/* Occupied workspace */
+#workspaces button.occupied {
+  opacity: 0.7;
+}
+
+/* Active workspace */
+#workspaces button.active {
+  opacity: 1;
+  background: rgba(255, 255, 255, 0.15);
+}
+
+/* Hover */
+#workspaces button:hover {
+  opacity: 1;
+  background: rgba(255, 255, 255, 0.1);
+}
+
+/* ─────────────────────────────────────────
+   CLOCK
+   ───────────────────────────────────────── */
+#clock {
+  font-weight: 600;
+}
+
+/* ─────────────────────────────────────────
+   STATE-BASED COLORS (PRO MOVE)
+   ───────────────────────────────────────── */
+
+/* VPN */
+#custom-vpn.connected {
+  color: @success;
+}
+
+#custom-vpn.disconnected {
+  color: @muted;
+}
+
+/* Updates */
+#custom-updates.clean {
+  color: @success;
+}
+
+#custom-updates.pending {
+  color: @danger;
+}
+
+/* CPU Temperature */
+#custom-cpu-temp.cool {
+  color: @success;
+}
+
+#custom-cpu-temp.warm {
+  color: @warning;
+}
+
+#custom-cpu-temp.hot {
+  color: @danger;
+}
+
+#custom-cpu-temp.unknown {
+  color: #FFFFFF;
+}
+
+/* Media */
+#custom-media.playing {
+  color: @accent;
+}
+
+#custom-media.paused {
+  color: @muted;
+}
+
+#custom-media.idle {
+  color: @muted;
+}
+
+/* ─────────────────────────────────────────
+   TRAY
+   ───────────────────────────────────────── */
+#tray {
+  padding: 0 10px;
+}
+
+/* ─────────────────────────────────────────
+   BATTERY STATES
+   ───────────────────────────────────────── */
+#battery.warning {
+  color: @warning;
+}
+
+#battery.critical {
+  color: @danger;
+}

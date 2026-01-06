@@ -1,0 +1,9 @@
+@define-color bg {{ background }};
+@define-color fg {{ foreground }};
+
+@define-color accent {{ color1 }};
+@define-color success {{ color2 }};
+@define-color warning {{ color3 }};
+@define-color danger  {{ color4 }};
+
+@define-color muted {{ color8 }};

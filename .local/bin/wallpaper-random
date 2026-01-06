@@ -1,0 +1,15 @@
+#!/usr/bin/env bash
+
+WALLDIR="$HOME/Pictures/Wallpapers"
+
+# pick a random wallpaper
+WALLPAPER=$(find "$WALLDIR" -type f | shuf -n 1)
+
+# safety check
+[ -z "$WALLPAPER" ] && exit 0
+
+# apply wallpaper + recolor
+wallust run "$WALLPAPER"
+hyprctl reload
+pkill -SIGUSR2 waybar
+killall -SIGUSR1 kitty
